@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import "./style.css";
 
-const API = "http://127.0.0.1:8000";
+const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const DOCUMENT_TYPES = ".pdf,.docx,.doc,.xlsx,.xls,.pptx,.ppt";
 
 function App() {
