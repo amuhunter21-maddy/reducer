@@ -1,3 +1,4 @@
+import os
 import logging
 import math
 import shutil
@@ -21,11 +22,23 @@ app = FastAPI(title="DocuFlex API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        os.getenv(
+            "FRONTEND_ORIGIN",
+            "https://docuflex-woad.vercel.app"
+        ),
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Original-Bytes", "X-Output-Bytes", "X-Target-Reached", "X-Output-Filename"],
+    expose_headers=[
+        "X-Original-Bytes",
+        "X-Output-Bytes",
+        "X-Target-Reached",
+        "X-Output-Filename",
+    ],
 )
 
 MAX_UPLOAD = 50 * 1024 * 1024
